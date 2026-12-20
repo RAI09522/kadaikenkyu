@@ -99,4 +99,4 @@ def run_dva_resurrection(tickers, start_date="2014-01-01"):
         print("-" * 80)
 
 if __name__ == "__main__":
-    run_dva_resurrection(["8058.T", "8088.T", "7203.T"])
+    run_dva_resurrection(["8058.T"])

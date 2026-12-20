@@ -1,20 +1,7 @@
 === Baseline Academic Summary ===
-all_105 | A_improvement | n=170 | mean=1.0550 | median=1.0495 | winrate=92.3529% | CI95=(1.0489, 1.0613) | wilcoxon_p=3.34002e-27 | t_p=5.22472e-26 | d=0.9560
-all_105 | B_improvement | n=170 | mean=1.1154 | median=1.0977 | winrate=97.6471% | CI95=(1.1032, 1.1288) | wilcoxon_p=2.76251e-29 | t_p=1.34628e-19 | d=0.7811
-full_10y | A_improvement | n=170 | mean=1.0550 | median=1.0495 | winrate=92.3529% | CI95=(1.0489, 1.0613) | wilcoxon_p=3.34002e-27 | t_p=5.22472e-26 | d=0.9560
-full_10y | B_improvement | n=170 | mean=1.1154 | median=1.0977 | winrate=97.6471% | CI95=(1.1032, 1.1288) | wilcoxon_p=2.76251e-29 | t_p=1.34628e-19 | d=0.7811
-short_history | A_improvement | n=0 | mean=nan | median=nan | winrate=nan% | CI95=(nan, nan) | wilcoxon_p=nan | t_p=nan | d=nan
-short_history | B_improvement | n=0 | mean=nan | median=nan | winrate=nan% | CI95=(nan, nan) | wilcoxon_p=nan | t_p=nan | d=nan
-
-=== Dynamic Top10 by A_mean ===
- alpha  beta  gamma  delta  eta  zeta   A_mean  A_median  A_winrate   B_mean  B_median  B_winrate
-   0.1   0.6   0.30   0.00 0.30   0.0 1.061371  1.054437   0.923529 1.135984  1.105516   0.970588
-   0.1   0.6   0.30   0.00 0.15   0.0 1.061361  1.054437   0.917647 1.135974  1.105516   0.970588
-   0.1   0.6   0.30   0.00 0.00   0.0 1.061361  1.054437   0.917647 1.135974  1.105516   0.970588
-   0.1   0.6   0.30   0.00 0.15   0.1 1.061296  1.055556   0.917647 1.136965  1.107493   0.970588
-   0.1   0.6   0.30   0.00 0.00   0.1 1.061296  1.055556   0.917647 1.136965  1.107493   0.970588
-   0.1   0.6   0.30   0.00 0.30   0.1 1.061296  1.055556   0.917647 1.136975  1.107493   0.970588
-   0.1   0.6   0.15   0.00 0.30   0.0 1.060658  1.054054   0.900000 1.135755  1.105516   0.958824
-   0.1   0.6   0.15   0.00 0.15   0.0 1.060658  1.054054   0.900000 1.135745  1.105516   0.958824
-   0.1   0.6   0.15   0.00 0.00   0.0 1.060658  1.054054   0.900000 1.135745  1.105516   0.958824
-   0.1   0.6   0.30   0.05 0.30   0.1 1.060413  1.051316   0.923529 1.136904  1.106076   0.976471
+all_105 | A_improvement | n=105 | mean=1.0586 | median=1.0526 | winrate=80.0000% | CI95=(1.0461, 1.0715) | wilcoxon_p=3.62924e-14 | t_p=4.36125e-10 | d=0.6585
+all_105 | B_improvement | n=105 | mean=1.1639 | median=1.1127 | winrate=97.1429% | CI95=(1.1357, 1.1941) | wilcoxon_p=9.11484e-19 | t_p=1.7476e-12 | d=0.7683
+full_10y | A_improvement | n=71 | mean=1.0685 | median=1.0667 | winrate=84.5070% | CI95=(1.0534, 1.0849) | wilcoxon_p=2.24111e-11 | t_p=5.78565e-12 | d=0.9622
+full_10y | B_improvement | n=71 | mean=1.1794 | median=1.1250 | winrate=98.5915% | CI95=(1.1448, 1.2188) | wilcoxon_p=1.77973e-13 | t_p=1.49625e-12 | d=1.0001
+short_history | A_improvement | n=34 | mean=1.0379 | median=1.0287 | winrate=70.5882% | CI95=(1.0177, 1.0591) | wilcoxon_p=0.00022593 | t_p=0.0296224 | d=0.3351
+short_history | B_improvement | n=34 | mean=1.1314 | median=1.0958 | winrate=94.1176% | CI95=(1.0863, 1.1819) | wilcoxon_p=3.97644e-07 | t_p=0.0026471 | d=0.5121

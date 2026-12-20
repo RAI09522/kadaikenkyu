@@ -17,7 +17,7 @@ CONFIG = {
     "benchmark": "^N225",
     "lot_size": 100,
     "max_lots_per_trade": 3,
-    
+
     # 固定しておくベース設定
     "trading_days_yr": 252,
     "use_dow_shield": True,
@@ -98,7 +98,7 @@ def execute_dva_for_grid(df, contrib_schedule, lot_size, max_lots, params):
 
     # 月末スイープ用の判定
     month_groups = get_month_groups(df)
-    last_days = set(m.index[-1] for m in month_groups if len(m) > 0)
+    last_days = set(m_df.index[-1] for _, m_df in month_groups if len(m_df) > 0)
 
     for dt in df.index:
         price = float(df.at[dt, "Close"])
@@ -151,21 +151,21 @@ def run_grid_search():
     print(f"--- 黄金パラメータ探索（グリッドサーチ）開始 ---")
     ticker = CONFIG["ticker"]
     benchmark = CONFIG["benchmark"]
-    
+
     # データの取得
     df_raw = yf.download(ticker, start=CONFIG["start_date"], end=CONFIG["end_date"], auto_adjust=True, progress=False)
     bmk_raw = yf.download(benchmark, start=CONFIG["start_date"], end=CONFIG["end_date"], auto_adjust=True, progress=False)
-    
+
     if isinstance(df_raw.columns, pd.MultiIndex): df_raw.columns = df_raw.columns.get_level_values(0)
     if isinstance(bmk_raw.columns, pd.MultiIndex): bmk_raw.columns = bmk_raw.columns.get_level_values(0)
 
     contrib_sched = build_monthly_contribution_schedule(df_raw, CONFIG["total_budget_jp"])
-    
+
     # 探索するパラメータの組み合わせを生成
     param_grid = CONFIG["grid_search_params"]
     keys, values = zip(*param_grid.items())
     combinations = [dict(zip(keys, v)) for v in product(*values)]
-    
+
     print(f"対象銘柄: {ticker} / 組み合わせ総数: {len(combinations)}パターン")
     print("計算中...\n")
 
@@ -173,23 +173,23 @@ def run_grid_search():
     for i, params in enumerate(combinations):
         # パラメータに合わせて指標を再計算
         df = calc_indicators(
-            df_raw, 
+            df_raw,
             calc_annualized_vol(bmk_raw["Close"], params["window_size"], CONFIG["trading_days_yr"]),
-            win=params["window_size"], 
-            bb_mult=params["bb_sd_mult"], 
+            win=params["window_size"],
+            bb_mult=params["bb_sd_mult"],
             ann_days=CONFIG["trading_days_yr"]
         )
-        
+
         # シミュレーション実行
         shares, avg_price = execute_dva_for_grid(df, contrib_sched, CONFIG["lot_size"], CONFIG["max_lots_per_trade"], params)
-        
+
         params["取得株数"] = shares
         params["平均単価"] = avg_price
         results.append(params)
 
     # 結果を株数が多い順にソート
     results_df = pd.DataFrame(results).sort_values(by=["取得株数", "平均単価"], ascending=[False, True])
-    
+
     print("=== ✨ 最適パラメータ トップ5 ✨ ===")
     print(results_df.head(5).to_string(index=False))
 

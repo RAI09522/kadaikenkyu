@@ -7,7 +7,7 @@ def run_dva_resurrection(tickers, start_date="2014-01-01"):
     daily_base = monthly_budget / 20
     weekly_base = monthly_budget / 4
     
-    print(f"--- DVA復活・日本株バックテスト ---")
+    print(f"--- DVA日本株バックテスト ---")
 
     # 日経平均（安全装置用）
     mkt = yf.download("^N225", start=start_date, progress=False)
@@ -69,7 +69,7 @@ def run_dva_resurrection(tickers, start_date="2014-01-01"):
             dva_shares += (amt / p)
 
         # 手法リスト作成
-        results = [("★提案DVA", dva_spent, dva_shares)]
+        results = [("提案DVA", dva_spent, dva_shares)]
         results.append(("毎日積立", daily_base * len(df), (daily_base / df['Close']).sum()))
         
         for d, name in enumerate(["月曜", "火曜", "水曜", "木曜", "金曜"]):
